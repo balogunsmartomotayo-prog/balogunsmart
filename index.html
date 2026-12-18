@@ -1121,4 +1121,59 @@ class Component extends DCLogic {
 </script>
 
 
+<!-- MOBILE UPGRADE: floating glass header, menu and glowing buttons (phones only, max-width 760px) -->
+<style id="mobile-upgrade">
+#mnav-btn,#mnav{display:none}
+@media (max-width:760px){
+  /* floating glass header */
+  header{top:10px!important;margin:10px 12px 0!important;border-radius:18px!important;border:1px solid rgba(255,255,255,.10)!important;background:linear-gradient(180deg,rgba(28,28,32,.78),rgba(14,14,17,.78))!important;backdrop-filter:blur(18px) saturate(140%)!important;-webkit-backdrop-filter:blur(18px) saturate(140%)!important;box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06)!important}
+  header>.pad{padding:10px 10px 10px 16px!important}
+  header>.pad>a:first-child{font-size:18px!important;line-height:1.05!important}
+  header>.pad>div:last-child{margin-right:52px}
+  header .btn{padding:11px 16px!important;font-size:14px!important}
+
+  /* menu button + dropdown */
+  #mnav-btn{display:flex;position:fixed;z-index:70;top:19px;right:22px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#EDEDE6;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+  #mnav-btn[aria-expanded=true]{border-color:rgba(212,255,58,.6);background:rgba(212,255,58,.10)}
+  #mnav-btn svg path{transition:transform .25s,opacity .2s;transform-origin:12px 12px}
+  #mnav-btn[aria-expanded=true] .l1{transform:translateY(5px) rotate(45deg)}
+  #mnav-btn[aria-expanded=true] .l2{opacity:0}
+  #mnav-btn[aria-expanded=true] .l3{transform:translateY(-5px) rotate(-45deg)}
+  #mnav{display:grid;gap:4px;position:fixed;z-index:69;top:84px;left:12px;right:12px;padding:10px;border-radius:20px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(24,24,28,.96),rgba(12,12,15,.96));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px rgba(0,0,0,.55);opacity:0;transform:translateY(-10px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s}
+  #mnav.open{opacity:1;transform:none;pointer-events:auto}
+  #mnav a{display:flex;align-items:center;justify-content:space-between;padding:15px 14px;border-radius:12px;font-family:Inter,sans-serif;font-size:17px;color:#EDEDE6;text-decoration:none}
+  #mnav a:active{background:rgba(255,255,255,.06)}
+  #mnav a span{color:#8E8E96;font-size:13px}
+  #mnav a.cta{margin-top:6px;justify-content:center;font-weight:700;color:#0A0A0A;background:linear-gradient(180deg,#E2FF6B,#C8F51F);box-shadow:0 10px 26px rgba(212,255,58,.28),inset 0 1px 0 rgba(255,255,255,.55)}
+
+  /* buttons like the sample */
+  .btn{border-radius:14px!important;-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .25s ease!important}
+  .btn:active{transform:scale(.97)!important}
+  .btn[style*="background: #D4FF3A"]:not([style*="#25D366"]),.fab{background:linear-gradient(180deg,#E2FF6B,#C8F51F)!important;color:#0A0A0A!important;box-shadow:0 10px 28px rgba(212,255,58,.28),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.08)!important}
+  .btn[style*="border: 1px solid #34343A"]{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border-color:rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 20px rgba(0,0,0,.25)!important}
+  .btn[style*="background: #070708"]{border:1px solid rgba(212,255,58,.35)!important;box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05)!important}
+  .btn[style*="#25D366"]{box-shadow:0 10px 26px rgba(37,211,102,.28),inset 0 1px 0 rgba(255,255,255,.35)!important}
+  .fab{border-radius:16px!important}
+}
+</style>
+<button id="mnav-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
+<nav id="mnav" aria-label="Mobile menu">
+  <a href="#about">About <span>01</span></a>
+  <a href="#styles">AI Videos <span>02</span></a>
+  <a href="#websites">Websites <span>03</span></a>
+  <a href="#weddings">Weddings <span>04</span></a>
+  <a href="#pricing">Pricing <span>05</span></a>
+  <a href="#reviews">Reviews <span>06</span></a>
+  <a href="#faq">FAQ <span>07</span></a>
+  <a href="#contact" class="cta">Let's talk</a>
+</nav>
+<script>
+(function(){var b=document.getElementById('mnav-btn'),m=document.getElementById('mnav');function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'))});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+addEventListener('scroll',function(){if(m.classList.contains('open'))set(false)},{passive:true});})();
+</script>
+
 </body></html>
