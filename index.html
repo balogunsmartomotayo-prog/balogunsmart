@@ -3,6 +3,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Omotayo — 3D AI Animation, Wedding Films, E-commerce</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070708">
+<script>
+/* Visit alert: one ping per visitor session to /api/visit, which emails the owner */
+(function () {
+  try {
+    var h = location.hostname;
+    if (h === 'localhost' || h === '127.0.0.1' || navigator.webdriver) return;
+    if (/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return;
+    if (sessionStorage.getItem('sb_seen')) return;
+    sessionStorage.setItem('sb_seen', '1');
+    var ua = navigator.userAgent;
+    var device = /iPad|Tablet/i.test(ua) ? 'Tablet' : (/Mobi|Android|iPhone/i.test(ua) ? 'Phone' : 'Computer');
+    fetch('/api/visit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        page: location.href,
+        from: document.referrer || 'Direct visit',
+        device: device,
+        language: navigator.language || '',
+        screen: screen.width + ' x ' + screen.height,
+        localTime: new Date().toString()
+      }),
+      keepalive: true
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
 <script src="assets/fbe9648f.js"></script>
 <meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="8000"></head>
 <body>
