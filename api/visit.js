@@ -56,7 +56,9 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify(payload),
     });
-    res.status(200).json({ ok: r.ok });
+    let info = null;
+    try { info = await r.json(); } catch (e) {}
+    res.status(200).json({ ok: r.ok, status: r.status, message: info && info.message ? String(info.message).slice(0, 200) : null });
   } catch (e) {
     res.status(200).json({ ok: false });
   }
