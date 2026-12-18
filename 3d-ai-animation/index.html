@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070708">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Smart Balogun Omotayo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Balogun Omotayo">
+<meta property="og:image" content="https://balogunsmart.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://balogunsmart.vercel.app/og-image.jpg">
+<link rel="preload" href="/assets/84245971.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';src:url(/assets/84245971.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url(/assets/22bf0d04.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(/assets/627311c3.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:#070708;color:#EDEDE6;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.04em;line-height:1.02;margin:0}
+h1{font-size:clamp(42px,6.4vw,92px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,60px);font-weight:700}
+h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+em.s{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#D4FF3A;letter-spacing:-.01em}
+.mut{color:#8E8E96}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8E8E96}
+.kick b{color:#D4FF3A;font-weight:500}
+.kick i{width:40px;height:1px;background:#3A3A40}
+header{position:sticky;top:0;z-index:20;background:rgba(7,7,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1F1F24}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-family:'Inter Tight';font-weight:800;font-size:20px;letter-spacing:-.03em}
+.logo span{color:#D4FF3A}
+nav.top{display:flex;gap:26px;font-size:15px;color:#C9C9C2}
+nav.top a:hover{color:#D4FF3A}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:16px 26px;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:#D4FF3A;color:#070708}
+.btn.ghost{border:1px solid #34343A;color:#EDEDE6}
+.btn.ghost:hover{border-color:#D4FF3A}
+.hero{padding:96px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:-10%;top:0;width:520px;height:520px;border-radius:50%;background:#D4FF3A;opacity:.07;filter:blur(120px);pointer-events:none}
+.hero p.lead{font-size:20px;color:#C9C9C2;max-width:720px;margin:28px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.chip{border:1px solid #1F1F24;background:#0F0F12;border-radius:999px;padding:8px 16px;font-size:14px;color:#C9C9C2}
+section{padding:110px 0 0}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#0F0F12;border:1px solid #1F1F24;border-radius:24px;padding:30px}
+.card p{margin:12px 0 0;color:#A9A9B0;font-size:16px}
+.num{font-family:'Inter Tight';color:#D4FF3A;font-weight:700;font-size:15px}
+.media{border-radius:22px;overflow:hidden;border:1px solid #1F1F24;background:#0F0F12}
+.media img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.media figcaption{padding:14px 18px;font-size:15px;font-weight:600}
+.reel{border-radius:28px;padding:6px;background:#141418;border:1px solid #1F1F24}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0F0F12}
+.reel figcaption{padding:12px 8px 4px;font-size:15px;font-weight:600}
+.price{display:flex;flex-direction:column;gap:8px}
+.price .amt{font-family:'Inter Tight';font-size:46px;font-weight:800;letter-spacing:-.04em;margin-top:10px}
+.price .amt small{font-size:15px;color:#8E8E96;font-weight:500;letter-spacing:0;margin-right:6px}
+.price.hot{border-color:#D4FF3A;box-shadow:0 0 0 1px #D4FF3A inset}
+.tag{align-self:flex-start;background:#D4FF3A;color:#070708;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+ul.ticks{list-style:none;padding:0;margin:14px 0 0}
+ul.ticks li{padding:8px 0 8px 28px;position:relative;color:#C9C9C2;font-size:16px;border-top:1px solid #1F1F24}
+ul.ticks li:before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;background:#D4FF3A}
+details{border-top:1px solid #1F1F24;padding:22px 0}
+details summary{cursor:pointer;font-family:'Inter Tight';font-weight:600;font-size:20px;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:#D4FF3A;font-size:26px;line-height:1}
+details[open] summary:after{content:"\2013"}
+details p{color:#A9A9B0;margin:14px 0 0;max-width:820px}
+.band{margin-top:110px;border:1px solid #1F1F24;border-radius:36px;background:#0F0F12;padding:clamp(32px,6vw,72px);text-align:center;position:relative;overflow:hidden}
+.band:before{content:"";position:absolute;left:30%;right:30%;top:20%;height:60%;border-radius:50%;background:#D4FF3A;opacity:.08;filter:blur(90px)}
+.band>*{position:relative}
+.band .cta{justify-content:center;margin-top:30px}
+.prose{max-width:820px;color:#C9C9C2}
+.prose p{margin:0 0 18px}
+footer{margin-top:110px;border-top:1px solid #1F1F24;padding:40px 0 60px;color:#8E8E96;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a:hover{color:#D4FF3A}
+.crumb{font-size:14px;color:#8E8E96;margin-bottom:26px}
+.crumb a:hover{color:#D4FF3A}
+@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}nav.top{display:none}}
+@media (max-width:560px){.wrap{padding:0 20px}.g3,.g4{grid-template-columns:1fr}.g4.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:80px}.hero{padding-top:64px}.btn{padding:15px 22px}}
+</style>
+<script>
+(function(){try{var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||navigator.webdriver)return;if(/bot|crawl|spider|preview|headless/i.test(navigator.userAgent))return;if(sessionStorage.getItem('sb_seen'))return;sessionStorage.setItem('sb_seen','1');var ua=navigator.userAgent;var d=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer');fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:location.href,from:document.referrer||'Direct visit',device:d,language:navigator.language||'',screen:screen.width+' x '+screen.height,localTime:new Date().toString()}),keepalive:true}).catch(function(){})}catch(e){}})();
+document.addEventListener('play',function(e){if(e.target.tagName!=='VIDEO')return;document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+</script>
+<title>Pixar-Style 3D AI Animation Services | Smart Balogun Omotayo</title>
+<meta name="description" content="Hire a freelance 3D AI animator for Pixar-style animation, kids cartoons, brand stories and music videos. 11 styles, fast delivery, clients in the USA, UK and Europe. From $80.">
+<link rel="canonical" href="https://balogunsmart.vercel.app/3d-ai-animation/">
+<meta property="og:title" content="Pixar-Style 3D AI Animation Services | Smart Balogun Omotayo">
+<meta property="og:description" content="Hire a freelance 3D AI animator for Pixar-style animation, kids cartoons, brand stories and music videos. 11 styles, fast delivery, clients in the USA, UK and Europe. From $80.">
+<meta property="og:url" content="https://balogunsmart.vercel.app/3d-ai-animation/">
+<meta name="twitter:title" content="Pixar-Style 3D AI Animation Services | Smart Balogun Omotayo">
+<meta name="twitter:description" content="Hire a freelance 3D AI animator for Pixar-style animation, kids cartoons, brand stories and music videos. 11 styles, fast delivery, clients in the USA, UK and Europe. From $80.">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "@id": "https://balogunsmart.vercel.app/3d-ai-animation/#service",
+   "name": "Pixar-Style 3D AI Animation",
+   "serviceType": "3D animation and AI video production",
+   "description": "Hire a freelance 3D AI animator for Pixar-style animation, kids cartoons, brand stories and music videos. 11 styles, fast delivery, clients in the USA, UK and Europe. From $80.",
+   "url": "https://balogunsmart.vercel.app/3d-ai-animation/",
+   "provider": {
+    "@type": "Person",
+    "@id": "https://balogunsmart.vercel.app/#person",
+    "name": "Smart Balogun Omotayo",
+    "url": "https://balogunsmart.vercel.app/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "United States"
+    },
+    {
+     "@type": "Country",
+     "name": "United Kingdom"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
+    },
+    {
+     "@type": "Country",
+     "name": "Ireland"
+    },
+    {
+     "@type": "Country",
+     "name": "Germany"
+    },
+    {
+     "@type": "Country",
+     "name": "France"
+    },
+    {
+     "@type": "Country",
+     "name": "Spain"
+    },
+    {
+     "@type": "Country",
+     "name": "Italy"
+    },
+    {
+     "@type": "Country",
+     "name": "Netherlands"
+    },
+    {
+     "@type": "Country",
+     "name": "Australia"
+    }
+   ],
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Short clip (up to 30 seconds)",
+     "price": "80",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Full story (up to 1 minute)",
+     "price": "180",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Long-form (up to 3 minutes)",
+     "price": "450",
+     "priceCurrency": "USD"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is 3D AI animation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is 3D character animation produced with a mix of AI tools and hands-on direction and editing. It gives you a Pixar-like look in a fraction of the time and cost of a traditional studio, while every scene is still planned, checked and polished by me."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does a Pixar-style animated video cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Short clips start from $80 (up to 30 seconds), full stories from $180 (up to 1 minute) and long-form videos from $450 (up to 3 minutes). Final price depends on the number of characters, scenes and voice-over needs. If you have a set budget, send it and I will tell you what fits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you work with clients in the USA, UK and Europe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Most of my clients are in the United States, the United Kingdom and Europe. I work fully online, reply on WhatsApp or email, and schedule reviews around your time zone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you keep the same character across a series?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. I build a consistent character look so your mascot or kids’ characters stay recognisable from episode to episode, which is ideal for YouTube series and brand campaigns."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I get revisions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every project includes review rounds at the storyboard and draft stage, so changes are made early and the final video matches your idea."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do you need from me to start?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Your idea or script, the length you want, any brand colours or references you like, and the voice-over if you already have one. If you do not have a script, I can help you write it."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Portfolio",
+     "item": "https://balogunsmart.vercel.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "3D AI Animation",
+     "item": "https://balogunsmart.vercel.app/3d-ai-animation/"
+    }
+   ]
+  }
+ ]
+}</script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="/">Smart Omotayo<span>.</span></a><nav class="top" aria-label="Services"><a href="/3d-ai-animation/">3D AI Animation</a><a href="/wedding-video-editor/">Wedding Video Editing</a><a href="/shopify-woocommerce-developer/">Shopify &amp; WooCommerce</a><a href="/#reviews">Reviews</a></nav><a class="btn lime" style="padding:11px 20px;font-size:15px" href="/#contact">Let's talk</a></div></header>
+<main>
+<section class="hero" style="padding-top:72px"><div class="wrap"><div class="crumb"><a href="/">Portfolio</a> / 3D AI Animation</div><div class="kick"><b>(SERVICE)</b><i></i>3D AI Animation</div><h1 style="margin-top:22px">Pixar-style <em class="s">3D AI animation</em> that people watch to the end.</h1><p class="lead">I'm Smart Balogun Omotayo, a freelance 3D AI animator. I create Pixar-style stories, kids’ cartoons, brand presenters and music videos for creators, businesses and agencies in the USA, UK and across Europe.</p><div class="cta"><a class="btn lime" href="https://wa.me/2349036766937?text=Hi%20Smart%2C%20I%20found%20your%203D%20AI%20animation%20page.%20I%27d%20like%20a%20quote%20for%20an%20animated%20video." target="_blank" rel="noopener">Start on WhatsApp <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn ghost" href="#pricing">See prices</a></div><div class="chips"><span class="chip">Pixar style</span><span class="chip">Kids cartoons</span><span class="chip">Brand stories</span><span class="chip">Music videos</span><span class="chip">Proposal videos</span><span class="chip">YouTube series</span></div></div></section><section><div class="wrap"><div class="kick"><b>(01)</b><i></i>Recent animation work</div><h2 style="margin:22px 0 34px">Stories in <em class="s">motion.</em></h2><div class="grid g4 keep2"><figure class="reel" style="margin:0"><video src="/assets/a14e2f49.mp4" poster="/assets/c394cc51.jpg" controls playsinline preload="none" aria-label="Cinematic AI film"></video><figcaption>Cinematic AI film</figcaption></figure><figure class="reel" style="margin:0"><video src="/assets/5b9f3cf9.mp4" poster="/assets/54eaeb81.jpg" controls playsinline preload="none" aria-label="Bakery story (3D)"></video><figcaption>Bakery story (3D)</figcaption></figure><figure class="reel" style="margin:0"><video src="/assets/4c695745.mp4" poster="/assets/cd6f0643.jpg" controls playsinline preload="none" aria-label="Brand presenter (3D)"></video><figcaption>Brand presenter (3D)</figcaption></figure><figure class="reel" style="margin:0"><video src="/assets/50c7f595.mp4" poster="/assets/ca97e61f.jpg" controls playsinline preload="none" aria-label="Superhero mom (3D)"></video><figcaption>Superhero mom (3D)</figcaption></figure></div></div></section><section><div class="wrap"><div class="kick"><b>(02)</b><i></i>11 animation styles</div><h2 style="margin:22px 0 14px">Pick the look that <em class="s">fits your brand.</em></h2><p class="mut" style="max-width:700px;margin:0 0 34px">From soft Pixar-style 3D to claymation and anime, every style is directed scene by scene so your characters stay consistent.</p><div class="grid g4 keep2"><figure class="media" style="margin:0"><img src="/assets/280cde3d.jpg" alt="Pixar style 3D AI animation style sample" loading="lazy"><figcaption>Pixar style</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/ef485b54.jpg" alt="Realistic 3D AI animation style sample" loading="lazy"><figcaption>Realistic</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/cecb3d0b.jpg" alt="Claymation 3D AI animation style sample" loading="lazy"><figcaption>Claymation</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/ca314b5e.jpg" alt="Semi-cartoonized 3D AI animation style sample" loading="lazy"><figcaption>Semi-cartoonized</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/c1f8f0dc.jpg" alt="Anime 3D AI animation style sample" loading="lazy"><figcaption>Anime</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/d89ef960.jpg" alt="2D cartoon 3D AI animation style sample" loading="lazy"><figcaption>2D cartoon</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/d32ab463.jpg" alt="Cinematic 3D AI animation style sample" loading="lazy"><figcaption>Cinematic</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/2a3c186a.jpg" alt="Storybook watercolor 3D AI animation style sample" loading="lazy"><figcaption>Storybook watercolor</figcaption></figure></div></div></section><section><div class="wrap"><div class="kick"><b>(03)</b><i></i>How it works</div><h2 style="margin:22px 0 34px">Idea to finished video in <em class="s">4 steps.</em></h2><div class="grid g4"><div class="card"><div class="num">01</div><h3 style="margin-top:12px">Brief</h3><p>You share your idea, script or voice note and the length you want.</p></div><div class="card"><div class="num">02</div><h3 style="margin-top:12px">Style &amp; storyboard</h3><p>I send a style frame and scene plan so you can approve the look first.</p></div><div class="card"><div class="num">03</div><h3 style="margin-top:12px">Animation</h3><p>Characters, scenes, motion, sound design and subtitles are produced and edited.</p></div><div class="card"><div class="num">04</div><h3 style="margin-top:12px">Review &amp; delivery</h3><p>You review, I polish, then you get the final HD file ready for YouTube, TikTok, Reels or ads.</p></div></div></div></section><section id="pricing"><div class="wrap"><div class="kick"><b>(04)</b><i></i>Pricing</div><h2 style="margin:22px 0 34px">Clear prices, <em class="s">no surprises.</em></h2><div class="grid g3"><div class="card price"><h3>Short clip</h3><div class="amt"><small>From</small>$80</div><div class="mut" style="font-size:15px">Up to 30 seconds</div><ul class="ticks"><li>1 to 2 characters</li><li>Music and sound effects</li><li>Vertical or horizontal format</li></ul></div><div class="card price hot"><span class="tag">Most popular</span><h3>Full story</h3><div class="amt"><small>From</small>$180</div><div class="mut" style="font-size:15px">Up to 1 minute</div><ul class="ticks"><li>Multiple scenes and characters</li><li>Voice-over sync and subtitles</li><li>Storyboard approval first</li></ul></div><div class="card price"><h3>Long-form</h3><div class="amt"><small>From</small>$450</div><div class="mut" style="font-size:15px">Up to 3 minutes</div><ul class="ticks"><li>Full narrative or episode</li><li>Consistent characters for series</li><li>Priority revisions</li></ul></div></div><p class="mut" style="margin-top:20px;font-size:15px">All prices in USD. Have a different budget? Send it on WhatsApp and I’ll tell you what fits.</p></div></section><section><div class="wrap prose"><div class="kick"><b>(05)</b><i></i>Why work with me</div><h2 style="margin:22px 0 26px;color:#EDEDE6">A 3D animator for <em class="s">global clients.</em></h2><p>Hiring a 3D animation studio in the US or UK can cost thousands for a single minute. I combine modern AI animation tools with real directing and editing, so you get a polished, Pixar-style result at a freelance price and on a fast timeline.</p><p>I’ve created animated stories for YouTube kids channels, small businesses, brands and personal projects like proposal and birthday videos. Clients across the United States, the United Kingdom, Germany, Spain, Italy and the rest of Europe work with me fully online, with updates on WhatsApp or email.</p><p>Need something else too? I also <a href="/wedding-video-editor/" style="color:#D4FF3A">edit wedding films</a> and <a href="/shopify-woocommerce-developer/" style="color:#D4FF3A">build Shopify and WooCommerce stores</a>.</p></div></section>
+<section><div class="wrap"><div class="kick"><b>(FAQ)</b><i></i>Questions clients ask</div><h2 style="margin:22px 0 26px">Good to <em class="s">know.</em></h2><details><summary>What is 3D AI animation?</summary><p>It is 3D character animation produced with a mix of AI tools and hands-on direction and editing. It gives you a Pixar-like look in a fraction of the time and cost of a traditional studio, while every scene is still planned, checked and polished by me.</p></details><details><summary>How much does a Pixar-style animated video cost?</summary><p>Short clips start from $80 (up to 30 seconds), full stories from $180 (up to 1 minute) and long-form videos from $450 (up to 3 minutes). Final price depends on the number of characters, scenes and voice-over needs. If you have a set budget, send it and I will tell you what fits.</p></details><details><summary>Do you work with clients in the USA, UK and Europe?</summary><p>Yes. Most of my clients are in the United States, the United Kingdom and Europe. I work fully online, reply on WhatsApp or email, and schedule reviews around your time zone.</p></details><details><summary>Can you keep the same character across a series?</summary><p>Yes. I build a consistent character look so your mascot or kids’ characters stay recognisable from episode to episode, which is ideal for YouTube series and brand campaigns.</p></details><details><summary>Do I get revisions?</summary><p>Yes. Every project includes review rounds at the storyboard and draft stage, so changes are made early and the final video matches your idea.</p></details><details><summary>What do you need from me to start?</summary><p>Your idea or script, the length you want, any brand colours or references you like, and the voice-over if you already have one. If you do not have a script, I can help you write it.</p></details></div></section>
+<div class="wrap"><div class="band"><h2>Got a story? Let's <em class="s">animate it.</em></h2><p class="mut" style="max-width:620px;margin:18px auto 0;font-size:18px">Send your idea, script or even a voice note. You get a clear quote and a style preview before we start.</p><div class="cta"><a class="btn lime" href="https://wa.me/2349036766937?text=Hi%20Smart%2C%20I%20found%20your%203D%20AI%20animation%20page.%20I%27d%20like%20a%20quote%20for%20an%20animated%20video." target="_blank" rel="noopener">Chat on WhatsApp <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn ghost" href="/#contact">Email me</a></div></div></div>
+</main><footer><div class="wrap"><div>&copy; 2026 Smart Balogun Omotayo &middot; Working with clients in the USA, UK, Canada and across Europe</div><nav aria-label="Footer"><a href="/">Portfolio</a><a href="/3d-ai-animation/">3D AI Animation</a><a href="/wedding-video-editor/">Wedding Video Editing</a><a href="/shopify-woocommerce-developer/">Shopify &amp; WooCommerce</a><a href="/#pricing">Pricing</a><a href="/#contact">Contact</a></nav></div></footer></body></html>

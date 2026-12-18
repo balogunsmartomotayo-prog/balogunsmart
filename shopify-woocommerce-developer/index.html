@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#070708">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Smart Balogun Omotayo">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Smart Balogun Omotayo">
+<meta property="og:image" content="https://balogunsmart.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://balogunsmart.vercel.app/og-image.jpg">
+<link rel="preload" href="/assets/84245971.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Inter Tight';src:url(/assets/84245971.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Inter';src:url(/assets/22bf0d04.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(/assets/627311c3.woff2) format('woff2');font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:#070708;color:#EDEDE6;font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.04em;line-height:1.02;margin:0}
+h1{font-size:clamp(42px,6.4vw,92px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,60px);font-weight:700}
+h3{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+em.s{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;color:#D4FF3A;letter-spacing:-.01em}
+.mut{color:#8E8E96}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8E8E96}
+.kick b{color:#D4FF3A;font-weight:500}
+.kick i{width:40px;height:1px;background:#3A3A40}
+header{position:sticky;top:0;z-index:20;background:rgba(7,7,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #1F1F24}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-family:'Inter Tight';font-weight:800;font-size:20px;letter-spacing:-.03em}
+.logo span{color:#D4FF3A}
+nav.top{display:flex;gap:26px;font-size:15px;color:#C9C9C2}
+nav.top a:hover{color:#D4FF3A}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:16px 26px;border-radius:999px;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:#D4FF3A;color:#070708}
+.btn.ghost{border:1px solid #34343A;color:#EDEDE6}
+.btn.ghost:hover{border-color:#D4FF3A}
+.hero{padding:96px 0 40px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:-10%;top:0;width:520px;height:520px;border-radius:50%;background:#D4FF3A;opacity:.07;filter:blur(120px);pointer-events:none}
+.hero p.lead{font-size:20px;color:#C9C9C2;max-width:720px;margin:28px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.chip{border:1px solid #1F1F24;background:#0F0F12;border-radius:999px;padding:8px 16px;font-size:14px;color:#C9C9C2}
+section{padding:110px 0 0}
+.grid{display:grid;gap:22px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#0F0F12;border:1px solid #1F1F24;border-radius:24px;padding:30px}
+.card p{margin:12px 0 0;color:#A9A9B0;font-size:16px}
+.num{font-family:'Inter Tight';color:#D4FF3A;font-weight:700;font-size:15px}
+.media{border-radius:22px;overflow:hidden;border:1px solid #1F1F24;background:#0F0F12}
+.media img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.media figcaption{padding:14px 18px;font-size:15px;font-weight:600}
+.reel{border-radius:28px;padding:6px;background:#141418;border:1px solid #1F1F24}
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:#0F0F12}
+.reel figcaption{padding:12px 8px 4px;font-size:15px;font-weight:600}
+.price{display:flex;flex-direction:column;gap:8px}
+.price .amt{font-family:'Inter Tight';font-size:46px;font-weight:800;letter-spacing:-.04em;margin-top:10px}
+.price .amt small{font-size:15px;color:#8E8E96;font-weight:500;letter-spacing:0;margin-right:6px}
+.price.hot{border-color:#D4FF3A;box-shadow:0 0 0 1px #D4FF3A inset}
+.tag{align-self:flex-start;background:#D4FF3A;color:#070708;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+ul.ticks{list-style:none;padding:0;margin:14px 0 0}
+ul.ticks li{padding:8px 0 8px 28px;position:relative;color:#C9C9C2;font-size:16px;border-top:1px solid #1F1F24}
+ul.ticks li:before{content:"";position:absolute;left:4px;top:16px;width:10px;height:10px;border-radius:50%;background:#D4FF3A}
+details{border-top:1px solid #1F1F24;padding:22px 0}
+details summary{cursor:pointer;font-family:'Inter Tight';font-weight:600;font-size:20px;letter-spacing:-.02em;list-style:none;display:flex;justify-content:space-between;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";color:#D4FF3A;font-size:26px;line-height:1}
+details[open] summary:after{content:"\2013"}
+details p{color:#A9A9B0;margin:14px 0 0;max-width:820px}
+.band{margin-top:110px;border:1px solid #1F1F24;border-radius:36px;background:#0F0F12;padding:clamp(32px,6vw,72px);text-align:center;position:relative;overflow:hidden}
+.band:before{content:"";position:absolute;left:30%;right:30%;top:20%;height:60%;border-radius:50%;background:#D4FF3A;opacity:.08;filter:blur(90px)}
+.band>*{position:relative}
+.band .cta{justify-content:center;margin-top:30px}
+.prose{max-width:820px;color:#C9C9C2}
+.prose p{margin:0 0 18px}
+footer{margin-top:110px;border-top:1px solid #1F1F24;padding:40px 0 60px;color:#8E8E96;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:20px}
+footer a:hover{color:#D4FF3A}
+.crumb{font-size:14px;color:#8E8E96;margin-bottom:26px}
+.crumb a:hover{color:#D4FF3A}
+@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}nav.top{display:none}}
+@media (max-width:560px){.wrap{padding:0 20px}.g3,.g4{grid-template-columns:1fr}.g4.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding-top:80px}.hero{padding-top:64px}.btn{padding:15px 22px}}
+</style>
+<script>
+(function(){try{var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||navigator.webdriver)return;if(/bot|crawl|spider|preview|headless/i.test(navigator.userAgent))return;if(sessionStorage.getItem('sb_seen'))return;sessionStorage.setItem('sb_seen','1');var ua=navigator.userAgent;var d=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer');fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:location.href,from:document.referrer||'Direct visit',device:d,language:navigator.language||'',screen:screen.width+' x '+screen.height,localTime:new Date().toString()}),keepalive:true}).catch(function(){})}catch(e){}})();
+document.addEventListener('play',function(e){if(e.target.tagName!=='VIDEO')return;document.querySelectorAll('video').forEach(function(v){if(v!==e.target)v.pause()})},true);
+</script>
+<title>Shopify &amp; WooCommerce Developer for Online Stores | Smart Balogun Omotayo</title>
+<meta name="description" content="Freelance Shopify and WooCommerce developer building premium, fast online stores that sell. Fashion, beauty, tech, fitness and more. Clients in the USA, UK and Europe. From $350.">
+<link rel="canonical" href="https://balogunsmart.vercel.app/shopify-woocommerce-developer/">
+<meta property="og:title" content="Shopify &amp; WooCommerce Developer for Online Stores | Smart Balogun Omotayo">
+<meta property="og:description" content="Freelance Shopify and WooCommerce developer building premium, fast online stores that sell. Fashion, beauty, tech, fitness and more. Clients in the USA, UK and Europe. From $350.">
+<meta property="og:url" content="https://balogunsmart.vercel.app/shopify-woocommerce-developer/">
+<meta name="twitter:title" content="Shopify &amp; WooCommerce Developer for Online Stores | Smart Balogun Omotayo">
+<meta name="twitter:description" content="Freelance Shopify and WooCommerce developer building premium, fast online stores that sell. Fashion, beauty, tech, fitness and more. Clients in the USA, UK and Europe. From $350.">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "@id": "https://balogunsmart.vercel.app/shopify-woocommerce-developer/#service",
+   "name": "Shopify and WooCommerce Store Development",
+   "serviceType": "E-commerce website design and development",
+   "description": "Freelance Shopify and WooCommerce developer building premium, fast online stores that sell. Fashion, beauty, tech, fitness and more. Clients in the USA, UK and Europe. From $350.",
+   "url": "https://balogunsmart.vercel.app/shopify-woocommerce-developer/",
+   "provider": {
+    "@type": "Person",
+    "@id": "https://balogunsmart.vercel.app/#person",
+    "name": "Smart Balogun Omotayo",
+    "url": "https://balogunsmart.vercel.app/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "United States"
+    },
+    {
+     "@type": "Country",
+     "name": "United Kingdom"
+    },
+    {
+     "@type": "Country",
+     "name": "Canada"
+    },
+    {
+     "@type": "Country",
+     "name": "Ireland"
+    },
+    {
+     "@type": "Country",
+     "name": "Germany"
+    },
+    {
+     "@type": "Country",
+     "name": "France"
+    },
+    {
+     "@type": "Country",
+     "name": "Spain"
+    },
+    {
+     "@type": "Country",
+     "name": "Italy"
+    },
+    {
+     "@type": "Country",
+     "name": "Netherlands"
+    },
+    {
+     "@type": "Country",
+     "name": "Australia"
+    }
+   ],
+   "offers": [
+    {
+     "@type": "Offer",
+     "name": "Starter store",
+     "price": "350",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Growth store",
+     "price": "750",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Premium store",
+     "price": "1500",
+     "priceCurrency": "USD"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Do you build Shopify stores or WooCommerce stores?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Both. Shopify is best if you want an all-in-one platform that is easy to manage. WooCommerce (WordPress) is best if you want full control and lower monthly fees. I will recommend the right one for your products and budget."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does an online store cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Starter stores start from $350, growth stores from $750 and premium custom stores from $1,500. The price depends on the number of pages, products, design work and integrations you need."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you work with small businesses in the USA, UK and Europe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. I build stores for small brands, boutiques and startups in the United States, the United Kingdom and across Europe, set up with the right currency, shipping and payment options for your country."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will my store work well on phones?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Every store is designed mobile-first, because most shoppers buy on their phone, and tested on phone, tablet and desktop before launch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you redesign or speed up my existing store?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. I redesign outdated stores, fix layout issues and improve loading speed so more visitors stay and buy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will I be able to manage the store myself?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. You get a store you can update yourself, plus a short walkthrough on adding products, editing pages and managing orders."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Portfolio",
+     "item": "https://balogunsmart.vercel.app/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Shopify & WooCommerce",
+     "item": "https://balogunsmart.vercel.app/shopify-woocommerce-developer/"
+    }
+   ]
+  }
+ ]
+}</script>
+</head><body>
+<header><div class="wrap"><a class="logo" href="/">Smart Omotayo<span>.</span></a><nav class="top" aria-label="Services"><a href="/3d-ai-animation/">3D AI Animation</a><a href="/wedding-video-editor/">Wedding Video Editing</a><a href="/shopify-woocommerce-developer/">Shopify &amp; WooCommerce</a><a href="/#reviews">Reviews</a></nav><a class="btn lime" style="padding:11px 20px;font-size:15px" href="/#contact">Let's talk</a></div></header>
+<main>
+<section class="hero" style="padding-top:72px"><div class="wrap"><div class="crumb"><a href="/">Portfolio</a> / Shopify &amp; WooCommerce</div><div class="kick"><b>(SERVICE)</b><i></i>E-commerce Development</div><h1 style="margin-top:22px">Online stores that look <em class="s">premium</em> and sell.</h1><p class="lead">I’m Smart Balogun Omotayo, a freelance Shopify and WooCommerce developer. I design and build fast, mobile-first online stores for fashion, beauty, tech and lifestyle brands in the USA, UK and across Europe.</p><div class="cta"><a class="btn lime" href="https://wa.me/2349036766937?text=Hi%20Smart%2C%20I%20found%20your%20Shopify%20%26%20WooCommerce%20page.%20I%27d%20like%20a%20quote%20for%20an%20online%20store." target="_blank" rel="noopener">Start on WhatsApp <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn ghost" href="#pricing">See prices</a></div><div class="chips"><span class="chip">Shopify</span><span class="chip">WooCommerce</span><span class="chip">Fashion &amp; beauty</span><span class="chip">Tech &amp; gadgets</span><span class="chip">Dropshipping</span><span class="chip">Redesigns &amp; speed fixes</span></div></div></section><section><div class="wrap"><div class="kick"><b>(01)</b><i></i>Recent stores</div><h2 style="margin:22px 0 14px">Stores I’ve <em class="s">designed.</em></h2><p class="mut" style="max-width:700px;margin:0 0 34px">A few recent e-commerce designs. See all 19 projects with full-page previews <a href="/#websites" style="color:#D4FF3A">on my portfolio</a>.</p><div class="grid g4 keep2"><figure class="media" style="margin:0"><img src="/assets/web/thumb12.jpg" alt="NovaTrend e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>NovaTrend</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/web/thumb04.jpg" alt="Sportify e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>Sportify</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/web/thumb15.jpg" alt="TechHaven e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>TechHaven</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/web/thumb19.jpg" alt="ChicWove e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>ChicWove</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/web/thumb16.jpg" alt="Minimog e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>Minimog</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/web/thumb14.jpg" alt="Viva e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>Viva</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/web/thumb18.jpg" alt="GizmoHub e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>GizmoHub</figcaption></figure><figure class="media" style="margin:0"><img src="/assets/web/thumb13.jpg" alt="TechNova e-commerce website design" loading="lazy" style="aspect-ratio:3/4;object-position:50% 0"><figcaption>TechNova</figcaption></figure></div></div></section><section><div class="wrap"><div class="kick"><b>(02)</b><i></i>What’s included</div><h2 style="margin:22px 0 34px">Built to <em class="s">convert.</em></h2><div class="grid g3"><div class="card"><h3>Premium design</h3><p>A clean, on-brand look that makes your products feel high-value from the first scroll.</p></div><div class="card"><h3>Mobile-first</h3><p>Fast, thumb-friendly layouts, because most of your customers shop on their phone.</p></div><div class="card"><h3>Product & checkout setup</h3><p>Products, collections, variants, shipping zones, taxes and payments ready to take orders.</p></div><div class="card"><h3>Speed & SEO basics</h3><p>Optimised images, clean structure and search-friendly pages so Google can find your store.</p></div><div class="card"><h3>Trust & conversion</h3><p>Reviews, guarantees, clear calls to action and upsells placed where they increase sales.</p></div><div class="card"><h3>Easy to manage</h3><p>A store you can update yourself, with a walkthrough on products, pages and orders.</p></div></div></div></section><section id="pricing"><div class="wrap"><div class="kick"><b>(03)</b><i></i>Pricing</div><h2 style="margin:22px 0 34px">Store <em class="s">packages.</em></h2><div class="grid g3"><div class="card price"><h3>Starter store</h3><div class="amt"><small>From</small>$350</div><div class="mut" style="font-size:15px">Launch fast</div><ul class="ticks"><li>Up to 5 pages</li><li>Up to 20 products added</li><li>Payments and shipping set up</li></ul></div><div class="card price hot"><span class="tag">Most popular</span><h3>Growth store</h3><div class="amt"><small>From</small>$750</div><div class="mut" style="font-size:15px">Most businesses</div><ul class="ticks"><li>Custom homepage design</li><li>Up to 50 products added</li><li>Reviews, upsells and email capture</li></ul></div><div class="card price"><h3>Premium store</h3><div class="amt"><small>From</small>$1500</div><div class="mut" style="font-size:15px">Custom build</div><ul class="ticks"><li>Fully custom design</li><li>Advanced features and integrations</li><li>Speed optimisation and priority support</li></ul></div></div><p class="mut" style="margin-top:20px;font-size:15px">All prices in USD. Need a redesign or speed fix instead? Ask for a quick quote.</p></div></section><section><div class="wrap prose"><div class="kick"><b>(04)</b><i></i>Why hire me</div><h2 style="margin:22px 0 26px;color:#EDEDE6">A Shopify developer who <em class="s">thinks like a marketer.</em></h2><p>A good-looking store is not enough; it has to sell. I design every page around how shoppers actually decide: strong product photos, clear pricing, trust signals and a checkout with no friction.</p><p>I work with small businesses, boutiques and startups in the United States, the United Kingdom and across Europe, fully online. You get regular updates, a clear timeline and a store that is ready for ads and growth from day one.</p><p>Want video content for your store too? I create <a href="/3d-ai-animation/" style="color:#D4FF3A">3D AI animated product videos and brand stories</a>.</p></div></section>
+<section><div class="wrap"><div class="kick"><b>(FAQ)</b><i></i>Questions clients ask</div><h2 style="margin:22px 0 26px">Good to <em class="s">know.</em></h2><details><summary>Do you build Shopify stores or WooCommerce stores?</summary><p>Both. Shopify is best if you want an all-in-one platform that is easy to manage. WooCommerce (WordPress) is best if you want full control and lower monthly fees. I will recommend the right one for your products and budget.</p></details><details><summary>How much does an online store cost?</summary><p>Starter stores start from $350, growth stores from $750 and premium custom stores from $1,500. The price depends on the number of pages, products, design work and integrations you need.</p></details><details><summary>Do you work with small businesses in the USA, UK and Europe?</summary><p>Yes. I build stores for small brands, boutiques and startups in the United States, the United Kingdom and across Europe, set up with the right currency, shipping and payment options for your country.</p></details><details><summary>Will my store work well on phones?</summary><p>Yes. Every store is designed mobile-first, because most shoppers buy on their phone, and tested on phone, tablet and desktop before launch.</p></details><details><summary>Can you redesign or speed up my existing store?</summary><p>Yes. I redesign outdated stores, fix layout issues and improve loading speed so more visitors stay and buy.</p></details><details><summary>Will I be able to manage the store myself?</summary><p>Yes. You get a store you can update yourself, plus a short walkthrough on adding products, editing pages and managing orders.</p></details></div></section>
+<div class="wrap"><div class="band"><h2>Ready to <em class="s">sell online?</em></h2><p class="mut" style="max-width:620px;margin:18px auto 0;font-size:18px">Tell me what you sell and the look you like. You get a quote, a timeline and a store built to turn visitors into buyers.</p><div class="cta"><a class="btn lime" href="https://wa.me/2349036766937?text=Hi%20Smart%2C%20I%20found%20your%20Shopify%20%26%20WooCommerce%20page.%20I%27d%20like%20a%20quote%20for%20an%20online%20store." target="_blank" rel="noopener">Chat on WhatsApp <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="btn ghost" href="/#contact">Email me</a></div></div></div>
+</main><footer><div class="wrap"><div>&copy; 2026 Smart Balogun Omotayo &middot; Working with clients in the USA, UK, Canada and across Europe</div><nav aria-label="Footer"><a href="/">Portfolio</a><a href="/3d-ai-animation/">3D AI Animation</a><a href="/wedding-video-editor/">Wedding Video Editing</a><a href="/shopify-woocommerce-developer/">Shopify &amp; WooCommerce</a><a href="/#pricing">Pricing</a><a href="/#contact">Contact</a></nav></div></footer></body></html>
