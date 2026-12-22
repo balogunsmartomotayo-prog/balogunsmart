@@ -818,6 +818,9 @@ a{color:#EDEDE6;text-decoration:none}a:hover{color:#D4FF3A}
 </div>
 </section>
 
+<!-- 3D FILMS -->
+<section id="films" class="sec" style="max-width: 1360px; margin: 0 auto; padding: 140px 40px 0"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px"><div><div style="display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #8E8E96"><span style="color: #D4FF3A">(NEW)</span><span style="width: 40px; height: 1px; background: #3A3A40"></span>Latest 3D story films</div><h2 style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 88px); line-height: 0.98; letter-spacing: -0.045em; margin: 24px 0 0">Love stories, ads<br>and <em style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: #D4FF3A; letter-spacing: -0.01em">kids worlds.</em></h2></div><p style="color: #8E8E96; font-size: 17px; line-height: 1.6; max-width: 380px; margin: 0">Fresh Pixar-style films made for clients: proposals, brand ads, café promos and magical kids stories. Press play.</p></div><figure class="film big"><div class="fv"><video src="/assets/films/pixar-style-3d.mp4" poster="/assets/films/pixar-style-3d.jpg" controls playsinline preload="none" aria-label="The Proposal — Love story · 3D"></video></div><figcaption><b>The Proposal</b><span>Love story · 3D</span></figcaption></figure><div class="filmgrid"><figure class="film"><div class="fv"><video src="/assets/films/kids-aniamtion.mp4" poster="/assets/films/kids-aniamtion.jpg" controls playsinline preload="none" aria-label="The Magic Toy Box — Kids animation · 3D"></video></div><figcaption><b>The Magic Toy Box</b><span>Kids animation · 3D</span></figcaption></figure><figure class="film"><div class="fv"><video src="/assets/films/business.mp4" poster="/assets/films/business.jpg" controls playsinline preload="none" aria-label="From Ordinary to Extraordinary — Brand ad · 3D"></video></div><figcaption><b>From Ordinary to Extraordinary</b><span>Brand ad · 3D</span></figcaption></figure><figure class="film"><div class="fv"><video src="/assets/films/first-date.mp4" poster="/assets/films/first-date.jpg" controls playsinline preload="none" aria-label="First Date — Love story · 3D"></video></div><figcaption><b>First Date</b><span>Love story · 3D</span></figcaption></figure><figure class="film"><div class="fv"><video src="/assets/films/coffee.mp4" poster="/assets/films/coffee.jpg" controls playsinline preload="none" aria-label="The Perfect Coffee — Café ad · 3D"></video></div><figcaption><b>The Perfect Coffee</b><span>Café ad · 3D</span></figcaption></figure><figure class="film"><div class="fv"><video src="/assets/films/3d-pixar-style-upwork.mp4" poster="/assets/films/3d-pixar-style-upwork.jpg" controls playsinline preload="none" aria-label="A Gift of Dreams — Family story · 3D"></video></div><figcaption><b>A Gift of Dreams</b><span>Family story · 3D</span></figcaption></figure><figure class="film"><div class="fv"><video src="/assets/films/sample-sol.mp4" poster="/assets/films/sample-sol.jpg" controls playsinline preload="none" aria-label="Vita Catering — Holiday brand ad · 3D"></video></div><figcaption><b>Vita Catering</b><span>Holiday brand ad · 3D</span></figcaption></figure></div><div class="mob" aria-hidden="true" style="position: relative; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; color: #8E8E96; font-size: 13px; letter-spacing: 0.04em">Swipe to see more <span style="color: #D4FF3A; font-size: 16px">→</span></div></section>
+
 <!-- WEBSITES -->
 <section id="websites" class="secw" style="padding: 160px 0 0">
 <div class="pad" style="max-width: 1360px; margin: 0 auto; padding: 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
@@ -1179,6 +1182,26 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 addEventListener('scroll',function(){if(m.classList.contains('open'))set(false)},{passive:true});})();
 </script>
 
+<style id="films-css">
+.film{margin:0;padding:8px;border-radius:24px;background:#0F0F12;border:1px solid #1F1F24}
+.film .fv{border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.film figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 10px 6px}
+.film figcaption b{font-family:'Inter Tight',Inter,sans-serif;font-size:19px;letter-spacing:-.02em;color:#EDEDE6}
+.film figcaption span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8E8E96;border:1px solid #2C2C33;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.film.big{margin-top:56px;padding:10px;border-color:rgba(212,255,58,.35);box-shadow:0 30px 80px rgba(212,255,58,.08)}
+.film.big figcaption b{font-size:24px}
+.filmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+@media (max-width:760px){
+ #films{padding-left:20px!important;padding-right:20px!important;padding-top:96px!important}
+ .film.big{margin-top:36px}
+ .filmgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:14px;margin:14px -20px 0;padding:4px 20px 10px}
+ .filmgrid::-webkit-scrollbar{display:none}
+ .filmgrid .film{flex:0 0 84vw;scroll-snap-align:start}
+ .film figcaption span{display:none}
+}
+</style>
+<script>document.addEventListener('play',function(e){if(e.target.tagName!=='VIDEO')return;document.querySelectorAll('video').forEach(function(v){if(v!==e.target&&!v.paused)v.pause()})},true);</script>
 <script id="lead-tracker">
 /* Lead alerts: emails the owner when a visitor taps WhatsApp, Email, Upwork, Fiverr or the budget button (once per action per visit) */
 (function(){try{
