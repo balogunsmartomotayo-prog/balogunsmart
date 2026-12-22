@@ -35,7 +35,12 @@ module.exports = async function handler(req, res) {
   try { city = h['x-vercel-ip-city'] ? decodeURIComponent(h['x-vercel-ip-city']) : ''; } catch (e) {}
   const where = [city, country].filter(Boolean).join(', ') || 'Unknown';
 
+  const isLead = body.type === 'lead';
+  const action = clean(body.action, 60);
+  const src = clean(body.source, 160) || 'Direct / unknown';
   const rows = [
+    ...(isLead ? [['Clicked', action]] : []),
+    ['Traffic source', src],
     ['Page', clean(body.page)],
     ['Came from', clean(body.from)],
     ['Location', where],
@@ -48,7 +53,7 @@ module.exports = async function handler(req, res) {
 
   const html =
     '<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">' +
-    '<h2 style="margin:0 0 12px">Someone just visited your website</h2>' +
+    '<h2 style="margin:0 0 12px">' + (isLead ? '\uD83D\uDD25 A visitor just tried to contact you: ' + esc(action) : 'Someone just visited your website') + '</h2>' +
     '<table cellpadding="6" style="border-collapse:collapse">' +
     rows.map(([k, v]) => '<tr><td style="color:#666;border-bottom:1px solid #eee">' + esc(k) +
       '</td><td style="border-bottom:1px solid #eee"><b>' + esc(v || '-') + '</b></td></tr>').join('') +
@@ -61,7 +66,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         from: 'Website Alerts <onboarding@resend.dev>',
         to: [to],
-        subject: 'New visitor on your website' + (country ? ' (' + where + ')' : ''),
+        subject: (isLead ? '\uD83D\uDD25 New lead: ' + action : 'New visitor on your website') + (country ? ' (' + where + ')' : '') + (/ad|cpc|paid/i.test(src) ? ' [AD]' : ''),
         html,
       }),
     });

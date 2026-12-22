@@ -98,7 +98,7 @@
         device: device,
         language: navigator.language || '',
         screen: screen.width + ' x ' + screen.height,
-        localTime: new Date().toString()
+        source:(function(){try{var q=new URLSearchParams(location.search),s=q.get('utm_source'),v=s?[s,q.get('utm_medium'),q.get('utm_campaign')].filter(Boolean).join(' / '):(q.get('gclid')?'google / cpc':(q.get('fbclid')?'facebook / click':(document.referrer&&document.referrer.indexOf(location.host)<0?new URL(document.referrer).hostname:'')));if(v)sessionStorage.setItem('sb_src',v);return sessionStorage.getItem('sb_src')||'Direct'}catch(e){return ''}})(),localTime: new Date().toString()
       }),
       keepalive: true
     }).catch(function () {});
@@ -1179,4 +1179,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 addEventListener('scroll',function(){if(m.classList.contains('open'))set(false)},{passive:true});})();
 </script>
 
+<script id="lead-tracker">
+/* Lead alerts: emails the owner when a visitor taps WhatsApp, Email, Upwork, Fiverr or the budget button (once per action per visit) */
+(function(){try{
+ if(localStorage.getItem('sb_owner')||navigator.webdriver||/bot|crawl|spider|headless/i.test(navigator.userAgent))return;
+ function src(){try{return sessionStorage.getItem('sb_src')||'Direct'}catch(e){return ''}}
+ document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('a,button');if(!el)return;
+  var h=(el.getAttribute('href')||'').toLowerCase(),t=(el.textContent||'').trim().toLowerCase(),a='';
+  if(h.indexOf('wa.me')>-1||h.indexOf('whatsapp')>-1)a='WhatsApp';
+  else if(h.indexOf('/api/mail')>-1||h.indexOf('mail.google')>-1||h.indexOf('mailto:')===0)a='Email';
+  else if(h.indexOf('upwork.com')>-1)a='Upwork';
+  else if(h.indexOf('fiverr.com')>-1)a='Fiverr';
+  else if(t.indexOf('send your budget')>-1)a='Send your budget (opened)';
+  if(!a)return;
+  var k='sb_lead_'+a;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+  var ua=navigator.userAgent,d=/iPad|Tablet/i.test(ua)?'Tablet':(/Mobi|Android|iPhone/i.test(ua)?'Phone':'Computer');
+  var body=JSON.stringify({type:'lead',action:a,source:src(),page:location.href,from:document.referrer||'Direct visit',device:d,language:navigator.language||'',screen:screen.width+' x '+screen.height,localTime:new Date().toString()});
+  if(navigator.sendBeacon){navigator.sendBeacon('/api/visit',new Blob([body],{type:'application/json'}))}else{fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true})}
+ },true);
+}catch(e){}})();
+</script>
 </body></html>
